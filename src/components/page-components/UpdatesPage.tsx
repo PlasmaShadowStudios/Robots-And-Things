@@ -15,17 +15,6 @@ export default function UpdatesPage({ updateMessages }: Props) {
     <>
       <Header currentPage="Updates" />
       <div className={styles.pageContainer}>
-        <PageBackground
-          imagesToShow={[
-            BackgroundImages.GENERAL_BACKGROUND,
-            BackgroundImages.GENERAL_BACKGROUND,
-            BackgroundImages.GENERAL_BACKGROUND,
-            BackgroundImages.GENERAL_BACKGROUND,
-            BackgroundImages.GENERAL_BACKGROUND,
-            BackgroundImages.GENERAL_BACKGROUND,
-          ]}
-        />
-
         <h1>Updates And Developer Map</h1>
 
         <DevMapContainer />

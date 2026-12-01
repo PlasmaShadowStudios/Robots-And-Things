@@ -1,13 +1,27 @@
 .pageContainer {
   text-align: center;
   font-family: "Josefin Sans", sans-serif;
-  //background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
+  // Default background for every page: the repeating Powerup pattern
+  background-image: url("../../images/screenshots/Powerup Background.png");
+  background-repeat: repeat;
+  background-position: top center;
+  background-size: auto;
   .screenshot {
     margin-top: 8px;
     width: 20%;
     height: 20%;
   }
   padding-bottom: 1rem;
+
+  // Main page only: single hero image on top, then the repeating pattern behind it
+  &.gameBackground {
+    background-image:
+      url("../../images/screenshots/DemoIslands_1.png"),
+      url("../../images/screenshots/Powerup Background.png");
+    background-repeat: no-repeat, repeat;
+    background-position: top center, top center;
+    background-size: 100% auto, auto;
+  }
 
   .gameTitle {
     margin-top: 4px !important;
@@ -56,8 +70,20 @@
 
   h1 {
     color: white;
+  }
+
+  // Spacing only for headings directly in the page, not h1s inside GroupedMechanics
+  > h1 {
     margin-top: 4rem;
     margin-bottom: 0;
+  }
+
+  // A page that opens with its heading shouldn't have the 4rem gap above it
+  > h1:first-child,
+  > section:first-child {
+    margin-top: 0;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
   }
 
   ul {

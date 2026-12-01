@@ -25,7 +25,6 @@ const FullScreenshotView: FC<FullScreenshotViewProps> = ({
         />
       </section>
     )}
-    ;
   </>
 );
 

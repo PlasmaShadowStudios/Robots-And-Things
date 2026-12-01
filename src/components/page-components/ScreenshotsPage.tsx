@@ -55,7 +55,6 @@ export default function ScreenshotsPage() {
         title={title}
       />
       <div className={styles.pageContainer}>
-        <PageBackground imagesToShow={[BackgroundImages.GENERAL_BACKGROUND]} />
 
         <section>
           {images.map((img) => (

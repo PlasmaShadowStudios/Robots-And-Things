@@ -26,3 +26,4 @@ yarn-error.log*
 *storybook.log
 .env
 /.next
+/out

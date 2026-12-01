@@ -22,7 +22,6 @@ import {
   GroupedMechanics,
   GroupColour,
 } from "../GameMechanic/GroupedMechanics";
-import PageBackground, { BackgroundImages } from "./PageBackground";
 import HeaderForSEO from "../Header/HeaderForSEO";
 import Link from "next/link";
 
@@ -30,7 +29,7 @@ const MainPage = () => (
   <>
     <HeaderForSEO />
     <Header currentPage="About" />
-    <div className={styles.pageContainer}>
+    <div className={`${styles.pageContainer} ${styles.gameBackground}`}>
       <Image
         src={VectorLogo}
         className={styles.screenshot}
@@ -38,17 +37,7 @@ const MainPage = () => (
         quality={100}
         title="Robots & Things Logo"
       />
-      <PageBackground
-        imagesToShow={[
-          BackgroundImages.DEMO_ISLANDS,
-          BackgroundImages.AUTUMN_ABYSS,
-          BackgroundImages.SAND_CASTLE,
-          BackgroundImages.DEMO_ISLANDS,
-        ]}
-        showBorder
-      />
       <br />
-
 
       <iframe
         src="https://www.youtube.com/embed/-M5I1yTtLSs?si=e9_VzC5h9UPgXUrc"
@@ -73,6 +62,7 @@ const MainPage = () => (
           Think you can you beat the high score of your rival, the Circlebot?
         </p>
       </GroupedMechanics>
+      <div style={{ marginBottom: 128 }} />
       <GroupedMechanics
         heading="Check Out The Demo & Full Game!"
         isGameTitle
@@ -92,6 +82,8 @@ const MainPage = () => (
           </Link>
         </p>
       </GroupedMechanics>
+      <div style={{ marginBottom: 128 }} />
+
       {/* <GroupedMechanics
         heading="Robots & Things: Collectathon Creator"
         isGameTitle
