@@ -14,13 +14,44 @@
   padding-bottom: 1rem;
 
   // Main page only: single hero image on top, then the repeating pattern behind it
+  // Opacity can't be set per background layer, so the hero image lives in a
+  // pseudo-element (z-index -1 inside an isolated stacking context keeps it behind content).
+  // ::before is the faded image; ::after is the same-sized box holding only the
+  // black divider line, so the line stays fully opaque.
   &.gameBackground {
-    background-image:
-      url("../../images/screenshots/DemoIslands_1.png"),
-      url("../../images/screenshots/Powerup Background.png");
-    background-repeat: no-repeat, repeat;
-    background-position: top center, top center;
-    background-size: 100% auto, auto;
+    position: relative;
+    isolation: isolate;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      // 1920x1080 image: height follows the width so the line sits at the image's bottom edge
+      aspect-ratio: 1920 / 1080;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    // Hero image: A faded image of a location in the game
+    &::before {
+      background-image: url("../../images/screenshots/DemoIslands_1.png");
+      background-repeat: no-repeat;
+      background-position: top center;
+      background-size: 100% auto;
+      opacity: 0.5;
+    }
+
+    //1px black line at the bottom of the hero image, to separate it from the repeating background
+    &::after {
+      background: linear-gradient(
+        to bottom,
+        transparent calc(100% - 1px),
+        black calc(100% - 1px)
+      );
+    }
   }
 
   .gameTitle {
