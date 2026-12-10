@@ -45,12 +45,9 @@
     }
 
     //1px black line at the bottom of the hero image, to separate it from the repeating background
+    // Gradient divider from the light lavender (#9799D3) to the deep blue (#4E54CB)
     &::after {
-      background: linear-gradient(
-        to bottom,
-        transparent calc(100% - 1px),
-        black calc(100% - 1px)
-      );
+      background: linear-gradient(to bottom, #9799d3, #4e54cb) no-repeat bottom / 100% 8px;
     }
   }
 
